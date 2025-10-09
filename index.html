@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Video Player</title>
     <style>
+        /* Base Styles (Mobile-first, though desktop is currently dominant, media queries handle the switch) */
         * {
             margin: 0;
             padding: 0;
@@ -18,17 +19,18 @@
             padding: 10px;
         }
 
+        /* Desktop/Large Screen Layout */
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            display: flex;
+            display: flex; /* Key for side-by-side layout on desktop */
             gap: 15px;
             min-height: 100vh;
             align-items: flex-start;
         }
 
         .player-section {
-            flex: 1;
+            flex: 1; /* Takes up available space */
             background: #2a2a2a;
             border-radius: 12px;
             padding: 15px;
@@ -36,7 +38,7 @@
         }
 
         .playlist-section {
-            width: 320px;
+            width: 320px; /* Fixed width on desktop */
             background: #2a2a2a;
             border-radius: 12px;
             padding: 15px;
@@ -52,7 +54,7 @@
         }
 
         video {
-            width: 100%;
+            width: 100%; /* Important: Video scales to 100% of its container */
             border-radius: 8px;
             background: #000;
             max-height: 65vh;
@@ -60,7 +62,7 @@
 
         .controls {
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: wrap; /* Allows buttons to wrap on smaller screens */
             gap: 10px;
             margin-top: 15px;
             justify-content: center;
@@ -175,6 +177,7 @@
             font-size: 14px;
         }
 
+        /* Scrollbar styles (for the playlist) */
         .playlist-section::-webkit-scrollbar {
             width: 8px;
         }
@@ -193,25 +196,33 @@
             background: #357abd;
         }
 
+        /*
+        ---
+        ## Media Queries for Responsiveness
+        ---
+        */
+
+        /* Tablet/Intermediate Screens: Stacks the player and playlist */
         @media (max-width: 992px) {
             .container {
-                flex-direction: column;
+                flex-direction: column; /* Stacks the content vertically */
             }
 
             .playlist-section {
-                width: 100%;
+                width: 100%; /* Playlist takes full width */
                 max-height: 400px;
-                order: 2;
+                order: 2; /* Moves the playlist below the player */
             }
 
             .player-section {
-                order: 1;
+                order: 1; /* Keeps the player at the top */
             }
         }
 
+        /* Smaller Tablets/Large Mobile Phones */
         @media (max-width: 768px) {
             body {
-                padding: 5px;
+                padding: 5px; /* Less overall padding */
             }
 
             .container {
@@ -258,6 +269,7 @@
             }
         }
 
+        /* Small Mobile Phones (e.g., iPhone 5/SE, older Androids) */
         @media (max-width: 480px) {
             .player-section,
             .playlist-section {
