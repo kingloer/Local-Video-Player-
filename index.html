@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Video Player</title>
     <style>
-        /* Base Styles (Mobile-first, though desktop is currently dominant, media queries handle the switch) */
+        /* Base Styles */
         * {
             margin: 0;
             padding: 0;
@@ -21,16 +21,16 @@
 
         /* Desktop/Large Screen Layout */
         .container {
-            max-width: 100%;
+            max-width: 1400px;
             margin: 0 auto;
-            display: flex; /* Key for side-by-side layout on desktop */
+            display: flex;
             gap: 15px;
             min-height: 100vh;
             align-items: flex-start;
         }
 
         .player-section {
-            flex: 1; /* Takes up available space */
+            flex: 1; /* Desktop: takes up available space */
             background: #2a2a2a;
             border-radius: 12px;
             padding: 15px;
@@ -38,7 +38,7 @@
         }
 
         .playlist-section {
-            width: 320px; /* Fixed width on desktop */
+            width: 320px; /* Desktop: Fixed width */
             background: #2a2a2a;
             border-radius: 12px;
             padding: 15px;
@@ -62,7 +62,7 @@
 
         .controls {
             display: flex;
-            flex-wrap: wrap; /* Allows buttons to wrap on smaller screens */
+            flex-wrap: wrap;
             gap: 10px;
             margin-top: 15px;
             justify-content: center;
@@ -208,21 +208,29 @@
                 flex-direction: column; /* Stacks the content vertically */
             }
 
+            /* FIX: Ensure player-section is 100% width and overrides desktop flex behavior */
+            .player-section {
+                flex: none; /* Override flex: 1 */
+                width: 100%; /* Explicitly set player section to full width */
+                order: 1; /* Keeps the player at the top */
+            }
+
             .playlist-section {
                 width: 100%; /* Playlist takes full width */
                 max-height: 400px;
                 order: 2; /* Moves the playlist below the player */
             }
-
-            .player-section {
-                order: 1; /* Keeps the player at the top */
+            
+            /* Optional: Adjust video max-height when stacked */
+            video {
+                 max-height: 50vh; 
             }
         }
 
         /* Smaller Tablets/Large Mobile Phones */
         @media (max-width: 768px) {
             body {
-                padding: 5px; /* Less overall padding */
+                padding: 5px;
             }
 
             .container {
@@ -305,43 +313,6 @@
                 padding: 8px;
                 font-size: 12px;
             }
-
-
-/* ... (Existing CSS code for desktop/base styles remains the same) ... */
-
-    /*
-    ---
-    ## Media Queries for Responsiveness
-    ---
-    */
-
-    /* Tablet/Intermediate Screens: Stacks the player and playlist */
-    @media (max-width: 992px) {
-        .container {
-            flex-direction: column; /* Stacks the content vertically */
-        }
-
-        .player-section {
-            flex: none; /* Remove flex: 1 behavior for stacked layout */
-            width: 100%; /* Explicitly set player section to full width */
-            order: 1; /* Keeps the player at the top */
-        }
-
-        .playlist-section {
-            width: 100%; /* Playlist takes full width */
-            max-height: 400px;
-            order: 2; /* Moves the playlist below the player */
-        }
-
-        /* Ensure the video inside the player section also scales correctly */
-        video {
-             max-height: 50vh; /* Adjust max height for better viewing on mobile */
-        }
-    }
-
-    /* ... (The rest of your media queries remain the same) ... */
-
-            
         }
     </style>
 </head>
