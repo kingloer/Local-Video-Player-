@@ -305,6 +305,43 @@
                 padding: 8px;
                 font-size: 12px;
             }
+
+
+/* ... (Existing CSS code for desktop/base styles remains the same) ... */
+
+    /*
+    ---
+    ## Media Queries for Responsiveness
+    ---
+    */
+
+    /* Tablet/Intermediate Screens: Stacks the player and playlist */
+    @media (max-width: 992px) {
+        .container {
+            flex-direction: column; /* Stacks the content vertically */
+        }
+
+        .player-section {
+            flex: none; /* Remove flex: 1 behavior for stacked layout */
+            width: 100%; /* Explicitly set player section to full width */
+            order: 1; /* Keeps the player at the top */
+        }
+
+        .playlist-section {
+            width: 100%; /* Playlist takes full width */
+            max-height: 400px;
+            order: 2; /* Moves the playlist below the player */
+        }
+
+        /* Ensure the video inside the player section also scales correctly */
+        video {
+             max-height: 50vh; /* Adjust max height for better viewing on mobile */
+        }
+    }
+
+    /* ... (The rest of your media queries remain the same) ... */
+
+            
         }
     </style>
 </head>
